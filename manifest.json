@@ -1,0 +1,30 @@
+{
+  "name": "Website Tracker",
+  "version": "0.1.0",
+  "description": "Will tracks the activity on websites",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "management",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocker_rules",
+        "path": "rules.json",
+        "enabled": true
+      }
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "manifest_version": 3
+}
