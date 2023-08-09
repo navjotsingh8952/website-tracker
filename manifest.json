@@ -11,6 +11,12 @@
     "declarativeNetRequest",
     "declarativeNetRequestFeedback"
   ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["./scripts/contentScript.js"]
+    }
+  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -18,13 +24,13 @@
     "rule_resources": [
       {
         "id": "blocker_rules",
-        "path": "rules.json",
+        "path": "./assets/rules.json",
         "enabled": true
       }
     ]
   },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "./popup/popup.html"
   },
   "manifest_version": 3
 }
