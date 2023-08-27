@@ -1,28 +1,27 @@
 function sendDataToServer(data) {
-  console.log(data.url);
-  const serverUrl =
-    "https://api.thingspeak.com/update?api_key=GG3YY6GZX5Q8SXPC&field1=" +
-    data.url;
-  fetch(serverUrl)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Network response was not ok.");
-      }
-      return response.json();
-    })
-    .then((data) => {
-      // Process the fetched data here
-      // console.log(data);
-    })
-    .catch((error) => {
-      console.error("Error fetching data:" + error.message);
-    });
+  var formdata = new FormData();
+  formdata.append("website_url", data.url);
+  formdata.append("event_type", data.eventType);
+  formdata.append("icon_url", data.iconUrl);
+  formdata.append("timestamp", data.timestamp);
+  formdata.append("token", "b3fd309c-6c59-4c2d-bc0d-ed0a3e5f6b5f");
+  var requestOptions = {
+    method: "POST",
+    body: formdata,
+    redirect: "follow",
+  };
+
+  fetch("https://apitrackwebsites.codingprojects.cloud/set.php", requestOptions)
+    .then((response) => response.text())
+    .then((result) => console.log(result))
+    .catch((error) => console.log("error", error));
 }
 
 chrome.tabs.onCreated.addListener((tab) => {
   const tabData = {
     eventType: "created",
     url: tab.url,
+    iconUrl: tab.favIconUrl,
     title: tab.title,
     timestamp: new Date().toISOString(),
   };
@@ -34,6 +33,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     eventType: "updated",
     url: tab.url,
     title: tab.title,
+    iconUrl: tab.favIconUrl,
     timestamp: new Date().toISOString(),
   };
 
@@ -45,6 +45,7 @@ chrome.tabs.onRemoved.addListener((tabId, removeInfo) => {
   const tabData = {
     eventType: "removed",
     url: removeInfo.url,
+    iconUrl: tab.favIconUrl,
     timestamp: new Date().toISOString(),
   };
   sendDataToServer(tabData);
