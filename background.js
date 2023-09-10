@@ -65,11 +65,14 @@ async function fetchDataFromServer() {
     return [];
   }
 }
-fetchDataFromServer().then((result) => {
-  wordsArrayMap = result.map(function (item) {
-    return item.word;
+
+setInterval(function callback(){
+  fetchDataFromServer().then((result) => {
+    wordsArrayMap = result.map(function (item) {
+      return item.word;
+    });
+    chrome.storage.local.set({ wordsToBlur: wordsArrayMap }).then(() => {
+      console.log("Value is set");
+    });
   });
-  chrome.storage.local.set({ wordsToBlur: wordsArrayMap }).then(() => {
-    console.log("Value is set");
-  });
-});
+}, 10000); 
