@@ -36,7 +36,7 @@ chrome.storage.local.get(["wordsToBlur"]).then((result) => {
   }
 });
 function shouldExcludeURL(url) {
-  const excludedURLs = ["https://www.google.com/"];
+  const excludedURLs = ["https://www.google.com/","https://outlook.office.com/"];
 
   return excludedURLs.some((excluded) => url.startsWith(excluded));
 }
