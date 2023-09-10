@@ -1,4 +1,5 @@
 {
+  "manifest_version": 3,
   "name": "Website Tracker",
   "version": "0.1.0",
   "description": "Will tracks the activity on websites",
@@ -11,15 +12,19 @@
     "declarativeNetRequest",
     "declarativeNetRequestFeedback"
   ],
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["./scripts/contentScript.js"]
-    }
-  ],
+  "action": {
+    "default_popup": "./popup/popup.html"
+  },
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["./scripts/contentScript.js"],
+      "css": ["./scripts/styles.css"]
+    }
+  ],
   "declarative_net_request": {
     "rule_resources": [
       {
@@ -28,9 +33,5 @@
         "enabled": true
       }
     ]
-  },
-  "action": {
-    "default_popup": "./popup/popup.html"
-  },
-  "manifest_version": 3
+  }
 }

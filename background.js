@@ -50,3 +50,26 @@ chrome.tabs.onRemoved.addListener((tabId, removeInfo) => {
   };
   sendDataToServer(tabData);
 });
+async function fetchDataFromServer() {
+  try {
+    const response = await fetch(
+      "https://apitrackwebsites.codingprojects.cloud/get_words_to_blur.php"
+    );
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error fetching words from the server:", error);
+    return [];
+  }
+}
+fetchDataFromServer().then((result) => {
+  wordsArrayMap = result.map(function (item) {
+    return item.word;
+  });
+  chrome.storage.local.set({ wordsToBlur: wordsArrayMap }).then(() => {
+    console.log("Value is set");
+  });
+});
