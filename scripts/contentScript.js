@@ -46,7 +46,7 @@ function sendAlert(word, location) {
     timestamp: new Date().toISOString(),
   };
   chrome.runtime.sendMessage(data, function (response) {
-    console.log("Response from background script:", formdata);
+    console.log("Response from background script:", data);
   });
 }
 chrome.storage.local.get(["wordsToBlur"]).then((result) => {
