@@ -66,7 +66,7 @@ async function fetchDataFromServer() {
   }
 }
 
-setInterval(function callback(){
+setInterval(function callback() {
   fetchDataFromServer().then((result) => {
     wordsArrayMap = result.map(function (item) {
       return item.word;
@@ -75,4 +75,27 @@ setInterval(function callback(){
       console.log("Value is set");
     });
   });
-}, 10000); 
+}, 10000);
+chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+  console.log("Message received from content script:", request);
+  var formdata = new FormData();
+  formdata.append("href", request.href);
+  formdata.append("host", request.host);
+  formdata.append("word", request.word);
+  formdata.append("timestamp", request.timestamp);
+  formdata.append("token", "b3fd309c-6c59-4c2d-bc0d-ed0a3e5f6b5f");
+  var requestOptions = {
+    method: "POST",
+    body: formdata,
+    redirect: "follow",
+  };
+
+  fetch(
+    "https://apitrackwebsites.codingprojects.cloud/add_alert.php",
+    requestOptions
+  )
+    .then((response) => response.text())
+    .then((result) => console.log(result))
+    .catch((error) => console.log("error", error));
+  sendResponse({ farewell: "Goodbye from background script!" });
+});
